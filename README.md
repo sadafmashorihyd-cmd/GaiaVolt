@@ -1,159 +1,151 @@
----
-title: GaiaVolt
-emoji: 🌍
-colorFrom: green
-colorTo: blue
-sdk: docker
-pinned: false
----
-# 🌍 GaiaVolt — Proof of Planet
+# GaiaVolt: Proof of Planet
 
-> *"People built apps for social media. We built an app for the Planet."*
+> *The planet doesn't need promises. It needs receipts.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Blockchain: Polygon](https://img.shields.io/badge/Blockchain-Polygon-8247e5)](https://polygon.technology)
-[![AI: TensorFlow](https://img.shields.io/badge/AI-TensorFlow-ff6f00)](https://tensorflow.org)
-[![ZK: zk-SNARKs](https://img.shields.io/badge/Privacy-ZK--SNARKs-blue)](https://z.cash/technology/zksnarks)
-[![IPFS: Pinata](https://img.shields.io/badge/Storage-IPFS%20%2B%20Pinata-orange)](https://pinata.cloud)
+![Status: Prototype](https://img.shields.io/badge/status-prototype-orange)
+![Network: Polygon Amoy testnet](https://img.shields.io/badge/network-Polygon%20Amoy%20(testnet)-8247e5)
+
+GaiaVolt is an open-source **prototype** that tries to make climate actions verifiable. A person submits a photo of a real action (for example, a planted tree). The system checks it with computer vision, location and fraud checks, and, if it passes, records a reward on a blockchain test network.
+
+It was built by one developer, with no funding, starting in May 2026. The first version took 35 days; a second phase is in progress. This README says plainly what works, what is partial, and what is only planned.
 
 ---
 
-## 🌱 What is GaiaVolt?
+## The problem
 
-GaiaVolt is the world's first **Proof-of-Planet** protocol — a system that rewards real environmental actions with blockchain-verified tokens.
+Climate credits and "green" claims are hard to trust:
 
-Every tree planted. Every watt saved. Every km cycled.
-**Verified by AI. Anchored on blockchain. Permanent.**
+- Claims are often not independently verified.
+- Records are usually held by a single organisation.
+- Individuals rarely receive any recognition for small actions.
+- The underlying data is difficult for outsiders to audit.
 
----
-
-## 🔥 The Problem
-
-Carbon credit systems are broken:
-- ❌ No real verification — anyone can claim anything
-- ❌ Centralized — one company controls everything  
-- ❌ No individual rewards — only corporations benefit
-- ❌ No transparency — no one can audit the data
-
----
-
-## ✅ The GaiaVolt Solution
-
-A **Multi-Layer Proof Engine** that verifies every action before rewarding:
+## The approach
 
 ```
-User Action → AI Vision → GPS Lock → ZK Proof → Blockchain Mint → GAIA Coins
+User action -> AI vision -> Fraud and location checks -> ZK proof -> Blockchain record -> GAIA reward
 ```
 
----
-
-## 🧠 Architecture
-
-### Phase 1 — The God-Eye AI (Sensory Core)
-- **EfficientNet** model trained on 13 eco-action classes
-- **Grad-CAM** heatmaps — see exactly what AI is analyzing
-- **Active Learning Loop** — model improves from real-world data
-- **Edge TFLite** — works offline on mobile
-
-### Phase 2 — The Fortress (Security)
-- **Spatial Shield** — GPS velocity check (no teleportation fraud)
-- **Liveness 2.0** — Moiré pattern + blur detection
-- **Image Fingerprinting** — SHA-256 + pHash duplicate detection
-- **Geo-Fence** — 10km radius lock per activity
-- **Security Gatekeeper v2.0** — deepfake + optical flow analysis
-
-### Phase 3 — The Wealth Engine (Blockchain)
-- **EcoCoin (GAIAX)** — deflationary token on Polygon
-- **ZK-SNARKs** — zero-knowledge privacy proofs
-- **Chainlink Oracle** — real-world NASA + carbon rate data
-- **IPFS + Pinata** — decentralized, unstoppable storage
-- **ERC-4337 Account Abstraction** — gasless transactions
-
-### Phase 4 — The Experience
-- **3D Globe** — real-time global action visualization
-- **Evolution System** — Seedling → Carbon Zero Hero
-- **Dynamic NFTs** — EcoSoul NFTs that evolve with your impact
-- **Quantum-Lock 2050** — time-locked environmental endowment fund
+A submission is accepted only if **all** verification modules pass (a failed module rejects it).
 
 ---
 
-## 🔐 Security Transparency
+## Status at a glance
 
-GaiaVolt uses a **Multi-Layered Confidence Scoring Matrix**:
+| Status | Meaning |
+|--------|---------|
+| Working | Implemented and tested in this repo |
+| Prototype | Implemented, but partial, simulated, or not yet integrated end to end |
+| Planned | Designed, not built |
+
+### Verification pipeline
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| Image classifier (EfficientNet, TensorFlow) | Working | 12 eco-action classes; see Results below |
+| Grad-CAM heatmaps | Working | Shows which image regions drove a prediction |
+| Receipt / bill OCR (EasyOCR) | Working | Text reading for utility bills |
+| Screen-photo ("moire") and blur detection | Working | Liveness check against photos of screens |
+| SHA-256 + perceptual-hash duplicate detection | Working | Blocks re-submitting the same or near-identical image |
+| GPS velocity check and 10 km geo-fence | Working | Rejects impossible travel; limits repeated use of one location |
+| Challenge-code check | Working | Asks the user to show a code to prove freshness |
+| Rate limiting (10 requests/minute per IP) | Working | |
+| Active-learning loop | Prototype | Logging exists; retraining is manual |
+| Deepfake / optical-flow video check | Prototype | `security_hardening.py`; limited testing |
+| Zero-knowledge proofs (Circom, BN128) | Prototype | Circuit and proving code exist; not yet the default path in the API |
+| Edge / offline inference (TFLite, ONNX) | Prototype | Conversion scripts and predictor included; the converted model file is not committed |
+
+### Blockchain and infrastructure
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| EcoCoin contract (Solidity) | Prototype | Deployed on **Polygon Amoy testnet** only |
+| Quantum-Lock 2050 contract | Prototype | Time-locked fund concept (unlock date 1 Jan 2050); testnet only, not audited |
+| Gasless transactions (ERC-4337 Paymaster) | Prototype | Contract and Python integration included |
+| Oracle module | Prototype | Reads public data (carbon intensity, weather, CO2 signal) from three web APIs. It is **not** a Chainlink network integration yet |
+| NASA data in impact scoring | Prototype | Used in the impact estimate |
+| IPFS storage (via Pinata) | Working | Encrypted data and hashes stored on IPFS |
+| Polygon mainnet | Planned | Not deployed |
+| Third-party security audit | Planned | Not done |
+
+### Activities
+
+| Activity | Status | Verification method |
+|----------|--------|---------------------|
+| Plantation | Live (prototype) | AI + GPS + 24-hour cooldown |
+| Recycling | Planned | AI bin detection + GPS |
+| LED lighting | Planned | Smart-meter data |
+| Cycling | Planned | GPS speed + distance |
+| Solar panels | Planned | Energy-output verification |
+| Ocean cleanup | Planned | Geo-tagged proof |
+
+---
+
+## Results (measured by me)
+
+| Test | Result |
+|------|--------|
+| Classifier accuracy | 95.8% on my validation set (latest model, July 2026). Evaluation file is being updated to match |
+| Simulated attacks (`attack_simulation_results.txt`) | **4 of 5 detected**: GPS teleportation, screenshot, duplicate image, replay |
+| Known miss | A subtly tampered image passed. The error-level-analysis threshold needs tuning |
+
+These are results on my own dataset and my own attack scripts. They are **not** independent evaluations, and real-world accuracy will be lower on photos unlike the training data.
+
+---
+
+## Architecture
+
+**Backend:** Python, Flask, Gunicorn, TensorFlow 2.16, PyTorch, OpenCV, EasyOCR, Web3.py
+**Frontend:** Next.js 16, React, Three.js (3D globe), Framer Motion, Tailwind CSS
+**Blockchain:** Solidity, Hardhat, Polygon Amoy, ERC-4337 Paymaster
+**Privacy and security:** Circom zk-SNARKs (BN128), AES-256 encryption, JWT authentication, SQLite (WAL mode)
+**Storage:** IPFS via Pinata
+
+### Verification layers
 
 | Layer | Check | Method |
 |-------|-------|--------|
-| 1 | AI Vision | EfficientNet confidence ≥ 45% |
-| 2 | Liveness | Blur variance + Moiré detection |
-| 3 | GPS | Spatial velocity + geo-fence |
-| 4 | Duplicate | SHA-256 + pHash fingerprint |
-| 5 | ZK Proof | Off-chain nullifier verification |
-| 6 | Consensus | ALL 5 modules must pass |
+| 1 | AI vision | EfficientNet prediction above a confidence threshold |
+| 2 | Liveness | Blur variance + moire (screen) detection |
+| 3 | Location | Velocity check + geo-fence |
+| 4 | Duplicate | SHA-256 + perceptual-hash fingerprint |
+| 5 | Privacy proof | Off-chain nullifier verification (prototype) |
+| 6 | Decision | Every enabled check must pass |
 
-> We don't just judge — we verify with a **human-centric challenge system**.
-> False positives are minimized through layered verification, not single-point rejection.
+### Resilience
 
----
-
-## 🚀 Tech Stack
-
-**Backend**
-- Python + Flask + Gunicorn
-- TensorFlow 2.16 + PyTorch
-- OpenCV + EasyOCR
-- Web3.py + Polygon Amoy
-
-**Frontend**
-- Next.js 16 + React
-- Three.js (3D Globe)
-- Framer Motion
-- Tailwind CSS
-
-**Blockchain**
-- Solidity Smart Contracts
-- Polygon (Layer 2)
-- Chainlink Oracle
-- ERC-4337 Paymaster
-- IPFS + Filecoin
-
-**Security**
-- zk-SNARKs (BN128 curve)
-- AES-256 encryption
-- JWT authentication
-- SQLite WAL mode
+- Maintenance mode through a `maintenance.json` switch
+- Local queue if the blockchain is unavailable
+- If the external NASA data call fails, rewards pause instead of using bad data
+- Rate limiting per IP
 
 ---
 
-## 🌿 Active Activities
+## Limitations (please read)
 
-| Activity | Status | Verification Method |
-|----------|--------|---------------------|
-| 🌱 Plantation | ✅ Live | AI + GPS + 24hr cooldown |
-| ♻️ Recycling | 🚧 Soon | AI bin detection + GPS |
-| 💡 LED Lighting | 🚧 Soon | Smart meter data |
-| 🚲 Cycling | 🚧 Soon | GPS speed + distance |
-| ☀️ Solar Panels | 🚧 Soon | Energy output verification |
-| 🌊 Ocean Cleanup | 🚧 Soon | Geo-tagged proof |
+- This is a **research prototype**, not a production system.
+- Contracts run on a **test network** only and have **not been audited**. Do not use them with real funds.
+- A single classifier can be fooled. GPS and timestamps can be spoofed; the checks raise the cost of cheating, they do not make it impossible.
+- Only one activity (plantation) is wired end to end. The others are planned.
+- Accuracy depends on the training data, which is small and collected by one person.
+- The "deflationary token" and 2050 endowment fund are design ideas on a testnet. They have no real-world value and no claim of financial return.
 
 ---
 
-## ⚡ Quick Start
+## Quick start
 
 ```bash
-# Clone
 git clone https://github.com/sadafmashorihyd-cmd/GaiaVolt.git
 cd GaiaVolt
 
 # Backend
 python -m venv .venv
-.venv\Scripts\activate  # Windows
+.venv\Scripts\activate        # Windows (use source .venv/bin/activate on Linux/macOS)
 pip install -r requirements.txt
 
-# Environment
-cp .env.example .env
-# Fill in your API keys
+# Create a .env file in the project root (see below)
 
-# Run
 python app.py
 
 # Frontend
@@ -162,9 +154,7 @@ npm install
 npm run dev
 ```
 
----
-
-## 🔑 Environment Variables
+### Environment variables (`.env`)
 
 ```env
 RPC_URL=https://rpc-amoy.polygon.technology
@@ -177,55 +167,34 @@ APP_PORT=8000
 DEBUG=False
 ```
 
----
-
-## 🌍 The 2050 Vision
-
-GaiaVolt includes a **Quantum-Lock** smart contract that:
-- Collects 1% of every transaction into a Master Wallet
-- Locks it until January 1, 2050
-- Releases to the user with the most verified Proof-of-Planet actions
-
-> *Today, we are building the world's largest Environmental Endowment Fund.*
+Never commit real keys or private keys.
 
 ---
 
-## 📊 System Resilience
+## Roadmap
 
-- **Maintenance Mode** — instant `maintenance.json` kill switch
-- **Blockchain Fallback** — local DB queue if chain is busy
-- **API Failsafe** — NASA data failure → rewards pause, no bad data
-- **Rate Limiting** — 10 requests/minute per IP
-- **WAL Mode SQLite** — concurrent reads, no lock contention
+- [ ] Re-run and publish the evaluation on a larger, more diverse validation set
+- [ ] Fix the tampered-image detection miss
+- [ ] Wire the zero-knowledge proof into the default API path
+- [ ] Enable the remaining five activities
+- [ ] Replace the oracle's web APIs with a real decentralised oracle
+- [ ] Independent security audit before any mainnet use
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-GaiaVolt is open to contributors who care about the planet.
+Contributions and honest bug reports are welcome.
 
 1. Fork the repo
-2. Create feature branch: `git checkout -b feature/YourFeature`
-3. Commit: `git commit -m 'Add YourFeature'`
-4. Push: `git push origin feature/YourFeature`
-5. Open a Pull Request
+2. Create a feature branch: `git checkout -b feature/YourFeature`
+3. Commit: `git commit -m "Add YourFeature"`
+4. Push and open a Pull Request
 
----
+## License
 
-## 📜 License
+MIT License. See [LICENSE](LICENSE).
 
-MIT License — see [LICENSE](LICENSE)
+## Author
 
----
-
-## 🌱 Built by
-
-**Sadaf** — Pakistan 🇵🇰  
-*"This is not just code. This is a Planetary Impact."*
-
----
-
-<div align="center">
-  <strong>🌍 GaiaVolt — Proof of Planet 🌍</strong><br>
-  GPS · AI · ZK-SNARKs · Polygon · IPFS
-</div>
+**Sadaf**, from Sindh, Pakistan. GaiaVolt started from the 2022 floods and the question of who is accountable for what climate change takes from people.
